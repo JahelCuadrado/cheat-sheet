@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -246,8 +246,7 @@ final class IconGrid implements SheetElement {
   record SpritePart(Identifier sprite, int x, int y, int width, int height) implements Part {
     @Override
     public void extract(GuiGraphicsExtractor graphics, Font font, int originX, int originY) {
-      graphics.blitSprite(
-          RenderPipelines.GUI_TEXTURED, sprite, originX + x, originY + y, width, height);
+      graphics.blitSprite(GuiPipeline.TEXTURED, sprite, originX + x, originY + y, width, height);
     }
   }
 

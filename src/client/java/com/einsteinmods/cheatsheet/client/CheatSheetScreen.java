@@ -89,7 +89,7 @@ public final class CheatSheetScreen extends Screen {
    */
   private static final float MIN_BLUR = 1.0F;
 
-  /** The mouse while a zoom is open, for the widgets behind it: nowhere, so nothing lights up. */
+  /** The mouse while a zoom is open, for the sheet behind it: nowhere, so nothing lights up. */
   private static final int NO_MOUSE = -1;
 
   /** The tab bar's bottom, in bar pixels. */
@@ -131,6 +131,15 @@ public final class CheatSheetScreen extends Screen {
   private final CardSpot hoveredCard = new CardSpot();
 
   private @Nullable CardZoom zoom;
+
+  /**
+   * Draws the widgets behind an open zoom with the mouse hidden ({@code
+   * GuiGraphicsExtractor#extractWithoutMouse}); built once so a frame allocates no lambda. {@link
+   * #widgetsGraphics} is the frame's extractor while it runs.
+   */
+  private final Runnable widgetsWithoutMouse = this::extractWidgetsWithoutMouse;
+
+  private @Nullable GuiGraphicsExtractor widgetsGraphics;
 
   public CheatSheetScreen(
       @Nullable Screen parent,
@@ -557,8 +566,9 @@ public final class CheatSheetScreen extends Screen {
   }
 
   @Override
-  public void extractRenderState(
-      GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+  public void extractRenderState(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
     CheatSheetClient.scaledItemIcons().beginFrame();
     CardZoom open = zoom;
     // Behind a zoom, the sheet and the tab bar are drawn as they are, without the mouse.
@@ -572,7 +582,13 @@ public final class CheatSheetScreen extends Screen {
     } else if (current != null) {
       extractSheet(graphics, current, sheetMouseX, sheetMouseY);
     }
-    super.extractRenderState(graphics, sheetMouseX, sheetMouseY, partialTick);
+    if (open == null) {
+      super.extractRenderState(graphics);
+    } else {
+      widgetsGraphics = graphics;
+      graphics.extractWithoutMouse(widgetsWithoutMouse);
+      widgetsGraphics = null;
+    }
     if (open != null) {
       graphics.nextStratum();
       if (blursMenus()) {
@@ -585,6 +601,14 @@ public final class CheatSheetScreen extends Screen {
     List<FormattedCharSequence> tooltip = hoveredTooltip;
     if (tooltip != null) {
       graphics.setTooltipForNextFrame(font, tooltip, mouseX, mouseY);
+    }
+  }
+
+  /** The screen's widgets, for {@link #widgetsWithoutMouse}. */
+  private void extractWidgetsWithoutMouse() {
+    GuiGraphicsExtractor graphics = widgetsGraphics;
+    if (graphics != null) {
+      super.extractRenderState(graphics);
     }
   }
 

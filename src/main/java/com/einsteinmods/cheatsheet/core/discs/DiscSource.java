@@ -14,6 +14,7 @@ public enum DiscSource {
   WOODLAND_MANSION("chests/woodland_mansion"),
   STRONGHOLD("chests/stronghold_corridor"),
   MINESHAFT("chests/abandoned_mineshaft"),
+  IGLOO("chests/igloo_chest"),
   TRIAL_VAULT("chests/trial_chambers/reward_unique"),
   OMINOUS_VAULT("chests/trial_chambers/reward_ominous_unique"),
   TRIAL_POTS("pots/trial_chambers/corridor"),

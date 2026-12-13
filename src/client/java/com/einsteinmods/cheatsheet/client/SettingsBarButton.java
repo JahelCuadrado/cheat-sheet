@@ -3,9 +3,9 @@ package com.einsteinmods.cheatsheet.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -33,7 +33,7 @@ final class SettingsBarButton extends BarButton {
   @Override
   protected void extractSquare(GuiGraphicsExtractor graphics, int x, int y) {
     graphics.blitSprite(
-        RenderPipelines.GUI_TEXTURED, SPRITES.get(active, isHoveredOrFocused()), x, y, SIZE, SIZE);
+        GuiPipeline.TEXTURED, SPRITES.get(active, isHighlighted()), x, y, SIZE, SIZE);
     Font font = Minecraft.getInstance().font;
     graphics.centeredText(
         font, SYMBOL, x + SIZE / 2, y + (SIZE - font.lineHeight) / 2 + 1, SYMBOL_COLOR);

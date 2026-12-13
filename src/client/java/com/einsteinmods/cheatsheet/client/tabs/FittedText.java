@@ -118,7 +118,7 @@ final class FittedText {
     for (int index = 0; index < kept; index++) {
       FormattedText part = parts.get(index);
       lines.add(new TextLabel(font, Language.getInstance().getVisualOrder(part), color, 1, null));
-      String shown = part.getString();
+      String shown = part.getString(Integer.MAX_VALUE);
       consumed = Math.max(consumed, full.indexOf(shown, consumed) + shown.length());
     }
     if (kept < parts.size()) {

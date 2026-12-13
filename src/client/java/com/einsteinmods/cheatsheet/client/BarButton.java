@@ -44,8 +44,7 @@ abstract class BarButton extends Button {
   }
 
   @Override
-  protected final void extractContents(
-      GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+  protected final void extractContents(GuiGraphicsExtractor graphics) {
     if (poseScale == 1.0F) {
       extractSquare(graphics, barX, barY);
       return;

@@ -104,6 +104,7 @@ public final class DiscsSheet implements SheetSource {
   private static final CardTint SCULK = CardTint.of(0xFF1E9A9A);
   private static final CardTint DARK_OAK = CardTint.of(0xFF8B5A2B);
   private static final CardTint MINESHAFT = CardTint.of(0xFFA88A5A);
+  private static final CardTint SNOW = CardTint.of(0xFFB4D2E6);
   private static final CardTint TERRACOTTA = CardTint.of(0xFFB0623E);
   private static final CardTint BLACKSTONE_GOLD = CardTint.of(0xFFB8862B);
 
@@ -357,6 +358,7 @@ public final class DiscsSheet implements SheetSource {
       case WOODLAND_MANSION -> Scene.of(Place.WOODLAND_MANSION.diorama());
       case STRONGHOLD -> Scene.of(Place.STRONGHOLD.diorama());
       case MINESHAFT -> Scene.of(Place.MINESHAFT.diorama());
+      case IGLOO -> Scene.of(Place.IGLOO.diorama());
       case TRIAL_VAULT, OMINOUS_VAULT, TRIAL_POTS -> Scene.of(Place.TRIAL_CHAMBERS.diorama());
       case TRAIL_RUINS -> Scene.of(Place.TRAIL_RUINS.diorama());
       case BASTION -> Scene.of(Place.BASTION.diorama());
@@ -400,6 +402,7 @@ public final class DiscsSheet implements SheetSource {
       case ANCIENT_CITY -> SCULK;
       case WOODLAND_MANSION -> DARK_OAK;
       case MINESHAFT -> MINESHAFT;
+      case IGLOO -> SNOW;
       case TRIAL_VAULT, OMINOUS_VAULT, TRIAL_POTS -> CardTint.ORANGE;
       case TRAIL_RUINS -> TERRACOTTA;
       case BASTION -> BLACKSTONE_GOLD;

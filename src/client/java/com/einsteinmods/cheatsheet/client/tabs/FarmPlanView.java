@@ -7,7 +7,7 @@ import com.einsteinmods.cheatsheet.core.farming.PlanCell;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.util.FormattedCharSequence;
 import org.jspecify.annotations.Nullable;
@@ -97,17 +97,11 @@ final class FarmPlanView implements SheetElement {
         Look look = looks[row * columns + column];
         int left = x + column * block;
         graphics.blitSprite(
-            RenderPipelines.GUI_TEXTURED,
-            look.ground(),
-            left,
-            top,
-            block,
-            block,
-            look.groundTint());
+            GuiPipeline.TEXTURED, look.ground(), left, top, block, block, look.groundTint());
         TextureAtlasSprite standing = look.top();
         if (standing != null) {
           graphics.blitSprite(
-              RenderPipelines.GUI_TEXTURED, standing, left, top, block, block, look.topTint());
+              GuiPipeline.TEXTURED, standing, left, top, block, block, look.topTint());
         }
       }
     }

@@ -40,7 +40,7 @@ final class SheetTabButton extends BarButton {
     if (selected) {
       fill = SheetPalette.TAB_SELECTED_FILL;
       border = SheetPalette.TAB_SELECTED_BORDER;
-    } else if (isHoveredOrFocused()) {
+    } else if (isHighlighted()) {
       fill = SheetPalette.TAB_HOVER_FILL;
       border = SheetPalette.TAB_HOVER_BORDER;
     } else {

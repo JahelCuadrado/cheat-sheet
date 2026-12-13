@@ -240,9 +240,6 @@ public final class CheatSheetScreenshotsClientGameTest implements FabricClientGa
   /** Five cards, centred: mechanics. */
   private static final double[] REDSTONE_FIVE_XS = {0.27, 0.385, 0.5, 0.615, 0.73};
 
-  /** Seven cards, centred: circuits. */
-  private static final double[] REDSTONE_SEVEN_XS = {0.155, 0.27, 0.385, 0.5, 0.615, 0.73, 0.845};
-
   /** Three cards centred: the technical tricks. */
   private static final double[] REDSTONE_THREE_XS = {0.385, 0.5, 0.615};
 
@@ -1434,7 +1431,7 @@ public final class CheatSheetScreenshotsClientGameTest implements FabricClientGa
     }
     double x = card[0];
     double y = card[1];
-    KeyEvent escape = new KeyEvent(InputConstants.KEY_ESCAPE, 0, 0);
+    KeyEvent escape = new KeyEvent(InputConstants.KEY_ESCAPE, 0, 0, false);
     long nanos = 0;
     for (int build = 0; build < ZOOM_BUILDS; build++) {
       screen.keyPressed(escape);
@@ -1766,7 +1763,7 @@ public final class CheatSheetScreenshotsClientGameTest implements FabricClientGa
           new GuiGraphicsExtractor(client, new GuiRenderState(), mouseX, mouseY);
       statesBytes += threads.getThreadAllocatedBytes(thread) - beforeState;
       long start = System.nanoTime();
-      screen.extractRenderState(graphics, mouseX, mouseY, 0.0F);
+      screen.extractRenderState(graphics);
       nanos += System.nanoTime() - start;
     }
     long bytes = threads.getThreadAllocatedBytes(thread) - bytesBefore - statesBytes;
@@ -1777,10 +1774,7 @@ public final class CheatSheetScreenshotsClientGameTest implements FabricClientGa
 
   private static void extract(Minecraft client, Screen screen, int mouseX, int mouseY) {
     screen.extractRenderState(
-        new GuiGraphicsExtractor(client, new GuiRenderState(), mouseX, mouseY),
-        mouseX,
-        mouseY,
-        0.0F);
+        new GuiGraphicsExtractor(client, new GuiRenderState(), mouseX, mouseY));
   }
 
   private static void report(String format, Object... args) {

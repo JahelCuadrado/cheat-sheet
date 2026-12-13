@@ -183,7 +183,8 @@ public final class VariantSpawnRules {
                   "windswept_gravelly_hills",
                   "windswept_hills",
                   "stony_peaks",
-                  "dappled_forest")));
+                  "dappled_forest",
+                  "ice_caves")));
 
   /** The warm biomes the frogs' and farm animals' warm tags start with. */
   private static final List<String> WARM =
@@ -203,7 +204,7 @@ public final class VariantSpawnRules {
           concat(WARM, ids("deep_lukewarm_ocean", "lukewarm_ocean")));
 
   public static final BiomeTag COLD_FROGS =
-      new BiomeTag(NAMESPACE + "spawns_cold_variant_frogs", SNOWY);
+      new BiomeTag(NAMESPACE + "spawns_cold_variant_frogs", concat(SNOWY, ids("ice_caves")));
 
   public static final BiomeTag WARM_FROGS =
       new BiomeTag(NAMESPACE + "spawns_warm_variant_frogs", WARM);
@@ -222,7 +223,8 @@ public final class VariantSpawnRules {
               "frozen_peaks",
               "jagged_peaks",
               "snowy_slopes",
-              "grove"));
+              "grove",
+              "ice_caves"));
 
   /** {@code Rabbit#getRandomRabbitVariant}: gold here. */
   public static final BiomeTag GOLD_RABBITS =

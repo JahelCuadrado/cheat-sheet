@@ -28,6 +28,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.ai.village.poi.PoiTypeIds;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.animal.golem.IronGolem;
 import net.minecraft.world.entity.npc.villager.Villager;
@@ -584,11 +585,11 @@ public final class FarmRulesGameTest {
   public void villagerBedsAreWoolBeds(GameTestHelper helper) {
     BlockState head = DioramaPlacer.state("red_bed").setValue(AbstractBedBlock.PART, BedPart.HEAD);
     helper.assertTrue(
-        PoiTypes.forState(head).filter(poi -> poi.is(PoiTypes.HOME)).isPresent(),
+        PoiTypes.forState(head).filter(poi -> poi.is(PoiTypeIds.HOME)).isPresent(),
         "a red bed is a villager bed");
     for (BlockState straw : Blocks.STRAW_BED.getStateDefinition().getPossibleStates()) {
       helper.assertFalse(
-          PoiTypes.forState(straw).filter(poi -> poi.is(PoiTypes.HOME)).isPresent(),
+          PoiTypes.forState(straw).filter(poi -> poi.is(PoiTypeIds.HOME)).isPresent(),
           "a straw bed is a villager bed: " + straw);
     }
     helper.succeed();

@@ -25,8 +25,7 @@ public final class ItemIconButton extends Button {
   }
 
   @Override
-  protected void extractContents(
-      GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+  protected void extractContents(GuiGraphicsExtractor graphics) {
     extractDefaultSprite(graphics);
     graphics.item(icon, getX() + ICON_INSET, getY() + ICON_INSET);
   }

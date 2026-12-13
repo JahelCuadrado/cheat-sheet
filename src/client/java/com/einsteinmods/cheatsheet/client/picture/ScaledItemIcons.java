@@ -3,14 +3,13 @@ package com.einsteinmods.cheatsheet.client.picture;
 import com.einsteinmods.cheatsheet.client.CheatSheetClient;
 import com.einsteinmods.cheatsheet.core.pictures.PictureSize;
 import com.einsteinmods.cheatsheet.core.pictures.ShelfPacker;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -40,7 +39,7 @@ public final class ScaledItemIcons implements PictureBakeTarget {
   /** How far from a whole number of window pixels an icon's size may be and still be baked. */
   private static final float WHOLE_PIXEL_TOLERANCE = 1.0E-3F;
 
-  private static final RenderPipeline PIPELINE = RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA;
+  private static final GuiPipeline PIPELINE = GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA;
 
   private final Identifier[] textureIds = {
     CheatSheetClient.id(TEXTURE_PREFIX + 0), CheatSheetClient.id(TEXTURE_PREFIX + 1)
@@ -53,7 +52,10 @@ public final class ScaledItemIcons implements PictureBakeTarget {
   private @Nullable BakedTexture texture;
   private ShelfPacker.@Nullable Packing packing;
   private int current;
-  private boolean retiredPending;
+
+  /** The texture a bake replaced, still under {@code textureIds[1 - current]} until freed. */
+  private @Nullable BakedTexture retired;
+
   private long frame;
   private boolean stale;
   private boolean requested;
@@ -76,9 +78,10 @@ public final class ScaledItemIcons implements PictureBakeTarget {
   public void beginFrame() {
     frame++;
     requested = false;
-    if (retiredPending) {
-      retiredPending = false;
-      Minecraft.getInstance().getTextureManager().release(textureIds[1 - current]);
+    BakedTexture old = retired;
+    if (old != null) {
+      retired = null;
+      old.release(textureIds[1 - current]);
     }
   }
 
@@ -202,8 +205,12 @@ public final class ScaledItemIcons implements PictureBakeTarget {
     ShelfPacker.Packing packed = ShelfPacker.pack(sizes, GAP);
     BakedTexture baked = baker.bakeItems(stacks, packed, dispatcher);
     int next = 1 - current;
-    Minecraft.getInstance().getTextureManager().register(textureIds[next], baked);
-    retiredPending = texture != null;
+    BakedTexture old = retired;
+    if (old != null) {
+      old.release(textureIds[next]);
+    }
+    baked.register(textureIds[next]);
+    retired = texture;
     texture = baked;
     packing = packed;
     current = next;
@@ -211,13 +218,17 @@ public final class ScaledItemIcons implements PictureBakeTarget {
 
   /** Frees the textures and forgets every icon; the cheat sheet calls it when it closes. */
   public void release() {
-    if (texture != null || retiredPending) {
-      Minecraft.getInstance().getTextureManager().release(textureIds[0]);
-      Minecraft.getInstance().getTextureManager().release(textureIds[1]);
+    BakedTexture live = texture;
+    if (live != null) {
+      live.release(textureIds[current]);
+    }
+    BakedTexture old = retired;
+    if (old != null) {
+      old.release(textureIds[1 - current]);
     }
     texture = null;
     packing = null;
-    retiredPending = false;
+    retired = null;
     stale = false;
     entries.clear();
   }

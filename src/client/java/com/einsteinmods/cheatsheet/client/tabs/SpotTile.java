@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -130,7 +130,7 @@ final class SpotTile implements SheetElement {
 
     @Override
     public void extract(GuiGraphicsExtractor graphics, int x, int y, int width) {
-      graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, this.width, height);
+      graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, this.width, height);
     }
 
     @Override

@@ -3,14 +3,12 @@ package com.einsteinmods.cheatsheet.client.picture;
 import com.einsteinmods.cheatsheet.client.CheatSheetClient;
 import com.einsteinmods.cheatsheet.core.pictures.PictureSize;
 import com.einsteinmods.cheatsheet.core.pictures.ShelfPacker;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.BitSet;
 import java.util.List;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -39,7 +37,7 @@ public final class PictureAtlas implements PictureBakeTarget {
   private static final String ZOOM_SUFFIX = "_zoom";
   private static final int GAP = 1;
   private static final int BYTES_PER_PIXEL = 4;
-  private static final RenderPipeline PIPELINE = RenderPipelines.GUI_TEXTURED_PREMULTIPLIED_ALPHA;
+  private static final GuiPipeline PIPELINE = GuiPipeline.TEXTURED_PREMULTIPLIED_ALPHA;
 
   private final List<Scene> scenes = new ArrayList<>();
   private final List<PictureSize> sizes = new ArrayList<>();
@@ -280,7 +278,7 @@ public final class PictureAtlas implements PictureBakeTarget {
         return;
       }
       BakedTexture baked = baker.bake(layerScenes, packed, dispatcher, scale);
-      Minecraft.getInstance().getTextureManager().register(textureId, baked);
+      baked.register(textureId);
       texture = baked;
       bakedScale = scale;
     }
@@ -310,8 +308,9 @@ public final class PictureAtlas implements PictureBakeTarget {
     }
 
     void release() {
-      if (texture != null) {
-        Minecraft.getInstance().getTextureManager().release(textureId);
+      BakedTexture baked = texture;
+      if (baked != null) {
+        baked.release(textureId);
         texture = null;
       }
     }

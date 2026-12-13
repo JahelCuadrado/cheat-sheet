@@ -22,6 +22,7 @@ import net.minecraft.client.gui.render.GuiRenderer;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.Projection;
 import net.minecraft.client.renderer.ProjectionMatrixBuffer;
+import net.minecraft.client.renderer.RenderPassLayouts;
 import net.minecraft.client.renderer.SubmitNodeStorage;
 import net.minecraft.client.renderer.block.BlockModelRenderState;
 import net.minecraft.client.renderer.block.BlockModelResolver;
@@ -121,8 +122,8 @@ final class PictureBaker implements AutoCloseable {
       int top = rect.y() * scale;
       int cellWidth = rect.width() * scale;
       int cellHeight = rect.height() * scale;
-      RenderSystem.enableScissorForRenderTypeDraws(
-          left, height - top - cellHeight, cellWidth, cellHeight);
+      RenderPass.RenderArea area =
+          new RenderPass.RenderArea(left, height - top - cellHeight, cellWidth, cellHeight);
       poseStack.pushPose();
       if (frame(scene, mobs, left, top, cellWidth, cellHeight)) {
         if (scene.diorama().isPresent()) {
@@ -131,17 +132,16 @@ final class PictureBaker implements AutoCloseable {
               .gameRenderer
               .lighting()
               .setupFor(scene.isTopView() ? Lighting.Entry.ITEMS_FLAT : Lighting.Entry.ITEMS_3D);
-          flush(dispatcher, colorView, depthView);
+          flush(dispatcher, colorView, depthView, area);
         }
         if (!mobs.isEmpty()) {
           submitMobs(minecraft.getEntityRenderDispatcher(), mobs);
           minecraft.gameRenderer.lighting().setupFor(Lighting.Entry.ENTITY_IN_UI);
-          flush(dispatcher, colorView, depthView);
+          flush(dispatcher, colorView, depthView, area);
         }
       }
       poseStack.popPose();
     }
-    RenderSystem.disableScissorForRenderTypeDraws();
     depthView.close();
     depth.close();
     return new BakedTexture(color, colorView, scale);
@@ -172,8 +172,9 @@ final class PictureBaker implements AutoCloseable {
           .getItemModelResolver()
           .updateForTopItem(
               itemState, stacks.get(index), ItemDisplayContext.GUI, minecraft.level, null, 0);
-      RenderSystem.enableScissorForRenderTypeDraws(
-          rect.x(), height - rect.y() - rect.height(), rect.width(), rect.height());
+      RenderPass.RenderArea area =
+          new RenderPass.RenderArea(
+              rect.x(), height - rect.y() - rect.height(), rect.width(), rect.height());
       poseStack.pushPose();
       poseStack.translate(rect.x() + rect.width() / 2.0F, rect.y() + rect.height() / 2.0F, 0.0F);
       poseStack.scale(rect.width(), -rect.height(), rect.width());
@@ -184,10 +185,9 @@ final class PictureBaker implements AutoCloseable {
               itemState.usesBlockLight() ? Lighting.Entry.ITEMS_3D : Lighting.Entry.ITEMS_FLAT);
       itemState.submit(
           poseStack, storage, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
-      flush(dispatcher, colorView, depthView);
+      flush(dispatcher, colorView, depthView, area);
       poseStack.popPose();
     }
-    RenderSystem.disableScissorForRenderTypeDraws();
     depthView.close();
     depth.close();
     return new BakedTexture(color, colorView, 1);
@@ -308,14 +308,28 @@ final class PictureBaker implements AutoCloseable {
     return renderer.createRenderState(mob, 1.0F);
   }
 
+  /**
+   * Draws the submitted features into {@code area} only: the render area is the pass's scissor
+   * (26.4 replaced {@code RenderSystem#enableScissorForRenderTypeDraws} with it, see {@code
+   * GuiItemAtlas#drawToSlot}).
+   */
   private void flush(
-      FeatureRenderDispatcher dispatcher, GpuTextureView colorView, GpuTextureView depthView) {
+      FeatureRenderDispatcher dispatcher,
+      GpuTextureView colorView,
+      GpuTextureView depthView,
+      RenderPass.RenderArea area) {
     try (FeatureRenderDispatcher.PreparedFrame frame = dispatcher.prepareFrame(storage);
         RenderPass pass =
             RenderSystem.getDevice()
                 .createCommandEncoder()
                 .createRenderPass(
-                    () -> LABEL, colorView, Optional.empty(), depthView, OptionalDouble.empty())) {
+                    () -> LABEL,
+                    RenderPassLayouts.COLOR_DEPTH,
+                    colorView,
+                    Optional.empty(),
+                    depthView,
+                    OptionalDouble.empty(),
+                    area)) {
       RenderSystem.bindDefaultUniforms(pass);
       FeatureRenderDispatcher.renderAllFeatures(pass, frame);
     }

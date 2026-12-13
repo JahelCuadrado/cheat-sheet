@@ -18,6 +18,7 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -170,7 +171,7 @@ public final class DyesSheet implements SheetSource {
 
   /** The dye's colour; black is lifted towards grey so its card and title stay readable. */
   private static CardTint tint(DyeColor color) {
-    int accent = color.getTextureDiffuseColor();
+    int accent = CommonColors.TEXTURE_TINT_COLORS.pick(color);
     int brightest = Math.max(ARGB.red(accent), Math.max(ARGB.green(accent), ARGB.blue(accent)));
     if (brightest < DARK_ACCENT) {
       accent = ARGB.srgbLerp(DARK_LIFT, accent, WHITE);

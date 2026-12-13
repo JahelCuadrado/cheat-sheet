@@ -37,6 +37,7 @@ class BrewingGuideTest {
             "weaving",
             "oozing",
             "infested",
+            "freezing",
             "weakness"),
         potions);
     assertEquals(potions.size(), new HashSet<>(potions).size());

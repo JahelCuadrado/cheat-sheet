@@ -46,6 +46,7 @@ public final class DiscTable {
           disc("otherside", DiscSource.DUNGEON, DiscSource.ANCIENT_CITY, DiscSource.STRONGHOLD),
           disc("5", DiscSource.CRAFTED),
           disc("bounce", DiscSource.MINESHAFT),
+          disc("flurry", DiscSource.IGLOO),
           disc("precipice", DiscSource.TRIAL_VAULT),
           disc("creator", DiscSource.OMINOUS_VAULT),
           disc("creator_music_box", DiscSource.TRIAL_POTS),

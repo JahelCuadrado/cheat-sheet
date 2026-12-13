@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.function.BooleanSupplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 
@@ -66,13 +66,7 @@ record CommandButton(
     Identifier sprite = done ? DONE : icon;
     int color = done ? DONE_ICON : enabled ? iconColor : DISABLED_ICON;
     graphics.blitSprite(
-        RenderPipelines.GUI_TEXTURED,
-        sprite,
-        x + ICON_INSET,
-        y + ICON_INSET,
-        ICON_SIZE,
-        ICON_SIZE,
-        color);
+        GuiPipeline.TEXTURED, sprite, x + ICON_INSET, y + ICON_INSET, ICON_SIZE, ICON_SIZE, color);
   }
 
   /** Whether a press did anything, and whether it shows the green tick. */

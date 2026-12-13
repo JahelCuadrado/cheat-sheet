@@ -20,6 +20,7 @@ public enum Place {
   END_CITY(PlaceDioramas.endCity()),
   DUNGEON(PlaceDioramas.dungeon()),
   MINESHAFT(PlaceDioramas.mineshaft()),
+  IGLOO(PlaceDioramas.igloo()),
   BADLANDS(PlaceDioramas.badlands()),
   MOUNTAINS(PlaceDioramas.mountains()),
   DRIPSTONE_CAVES(PlaceDioramas.dripstoneCaves()),

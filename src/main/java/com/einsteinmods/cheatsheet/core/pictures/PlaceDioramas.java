@@ -288,6 +288,25 @@ final class PlaceDioramas {
   }
 
   /**
+   * A snow block dome in three steps, stepping back to the south-west so it hides nothing, with an
+   * ice window on its east side.
+   */
+  static Diorama igloo() {
+    Diorama.Builder dome = Diorama.builder(4, 3, 4);
+    for (int x = 0; x < 4; x++) {
+      for (int z = 0; z < 4; z++) {
+        dome.block("snow_block", x, 0, z);
+      }
+    }
+    for (int x = 0; x < 3; x++) {
+      for (int z = 1; z < 4; z++) {
+        dome.block(x == 2 && z == 2 ? "ice" : "snow_block", x, 1, z);
+      }
+    }
+    return dome.box("snow_block", 0, 2, 2, 1, 2, 3).build();
+  }
+
+  /**
    * A mesa: a terracotta butte in coloured layers behind a low terrace, on red sand, with a cactus
    * and a dead bush. Cells under the butte and terrace never show and are left out.
    */

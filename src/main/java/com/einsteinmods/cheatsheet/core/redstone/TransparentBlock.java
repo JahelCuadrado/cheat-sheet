@@ -5,11 +5,13 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Blocks players build redstone with, sorted as the game sorts them (Minecraft 26.3): whether the
+ * Blocks players build redstone with, sorted as the game sorts them (Minecraft 26.4): whether the
  * block carries power ({@code BlockBehaviour.Properties#isRedstoneConductor}: by default a block
  * whose collision shape is a full cube, unless {@code Blocks} says {@code never} or {@code always})
  * and whether dust stays on top of it ({@code RedstoneWireBlock#canSurviveOn}: a sturdy top face,
- * or a hopper). {@code RedstoneRulesGameTest} checks both against the game for every block.
+ * or a hopper; the honey block's support shape is a full block, {@code
+ * HoneyBlock#getBlockSupportShape}). {@code RedstoneRulesGameTest} checks both against the game for
+ * every block.
  *
  * <p>Dust on a block that carries no power sends its signal up a step, never down: {@code
  * RedstoneWireEvaluator#getIncomingWireSignal} reads the dust a step below only through a block
@@ -39,8 +41,8 @@ public record TransparentBlock(String state, String itemId, boolean conducts, bo
           transparent("smooth_stone_slab[type=top]", "smooth_stone_slab", true),
           transparent("stone_brick_stairs[half=top,facing=north]", "stone_brick_stairs", true),
           transparent("oak_trapdoor[half=top]", "oak_trapdoor", true),
+          transparent("honey_block", "honey_block", true),
           transparent("oak_leaves[persistent=true]", "oak_leaves", false),
-          transparent("honey_block", "honey_block", false),
           transparent("smooth_stone_slab[type=bottom]", "smooth_stone_slab", false),
           transparent("stone_brick_stairs[half=bottom,facing=north]", "stone_brick_stairs", false),
           solid("stone"),

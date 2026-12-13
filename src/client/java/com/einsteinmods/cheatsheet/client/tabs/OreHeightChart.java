@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.OptionalInt;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -454,7 +454,7 @@ final class OreHeightChart implements SheetElement {
   static void extractStrip(
       GuiGraphicsExtractor graphics, int left, int top, int bottom, int color) {
     graphics.blitSprite(
-        RenderPipelines.GUI_TEXTURED, STRIPES, left, top, BONUS_STRIP_WIDTH, bottom - top, color);
+        GuiPipeline.TEXTURED, STRIPES, left, top, BONUS_STRIP_WIDTH, bottom - top, color);
   }
 
   /** Width of the striped strip, for the legend's sample. */

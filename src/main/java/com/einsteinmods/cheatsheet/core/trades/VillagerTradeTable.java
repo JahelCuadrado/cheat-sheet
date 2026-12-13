@@ -327,7 +327,7 @@ public final class VillagerTradeTable {
               tier(
                   "farmer/level_4",
                   2,
-                  trade("farmer/4/emerald_cake", "emerald", 3, "cake", 1),
+                  trade("farmer/4/emerald_cake", "emerald", 1, "cake", 1),
                   trade("farmer/4/emerald_suspicious_stew", "emerald", 1, "suspicious_stew", 1)
                       .as(TradeKind.SUSPICIOUS_STEW)),
               tier(
@@ -1071,6 +1071,7 @@ public final class VillagerTradeTable {
                   "pointed_dripstone",
                   2),
               trade("wandering_trader/emerald_sulfur_spike", "emerald", 1, "sulfur_spike", 2),
+              trade("wandering_trader/emerald_icicle", "emerald", 1, "icicle", 2),
               trade("wandering_trader/emerald_rooted_dirt", "emerald", 1, "rooted_dirt", 2),
               trade("wandering_trader/emerald_moss_block", "emerald", 1, "moss_block", 2),
               trade("wandering_trader/emerald_pale_moss_block", "emerald", 1, "pale_moss_block", 2),
@@ -1080,7 +1081,8 @@ public final class VillagerTradeTable {
               trade(
                   "wandering_trader/emerald_golden_dandelion", "emerald", 2, "golden_dandelion", 1),
               trade("wandering_trader/emerald_name_tag", "emerald", 1, "name_tag", 1),
-              trade("wandering_trader/emerald_shelf_mushroom", "emerald", 1, "shelf_mushroom", 3)),
+              trade("wandering_trader/emerald_shelf_mushroom", "emerald", 1, "shelf_mushroom", 3),
+              trade("wandering_trader/emerald_ice_crystal", "emerald", 2, "ice_crystal", 1)),
           tier(
               "wandering_trader/uncommon",
               2,

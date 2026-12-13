@@ -41,7 +41,7 @@ import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.resources.model.sprite.AtlasManager;
 import net.minecraft.client.resources.model.sprite.SpriteId;
@@ -761,7 +761,7 @@ public final class FarmingSheet implements SheetSource {
     public void extract(GuiGraphicsExtractor graphics, int x, int y, int width) {
       picture.extract(graphics, x, y, width);
       graphics.blitSprite(
-          RenderPipelines.GUI_TEXTURED,
+          GuiPipeline.TEXTURED,
           HEART,
           x + picture.minWidth() - HEART_SIZE,
           y + picture.height() - HEART_SIZE,

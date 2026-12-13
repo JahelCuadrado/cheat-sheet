@@ -21,7 +21,7 @@ class BrewingTableTest {
   @Test
   void awkwardPotionGivesTheBasePotions() {
     List<BrewingMix> mixes = BrewingTable.mixesFrom(BrewingTable.AWKWARD);
-    assertEquals(15, mixes.size());
+    assertEquals(16, mixes.size());
     assertEquals("night_vision", mixes.getFirst().output());
     assertEquals(Optional.of(BrewingTable.AWKWARD), BrewingTable.result("water", "nether_wart"));
   }
@@ -51,6 +51,6 @@ class BrewingTableTest {
     assertTrue(potions.contains(BrewingTable.WATER));
     assertTrue(potions.contains("strong_turtle_master"));
     assertTrue(potions.contains("mundane"));
-    assertEquals(45, potions.size());
+    assertEquals(47, potions.size());
   }
 }

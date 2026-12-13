@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0+26.4 — 2026-12-13
+
+- Runs on Minecraft 26.4, with the same features as 1.1.0 for 26.3.
+- Facts updated for 26.4: Freezing potions, the Flurry music disc from igloo chests, the farmer's
+  cheaper cake, the wandering trader's ice trades, Ice Caves in the animal variants, and honey
+  blocks now holding redstone dust.
+
 ## 1.1.0 — 2026-11-05
 
 Two new tabs, Commands and Redstone, and everything explained in plain sentences.

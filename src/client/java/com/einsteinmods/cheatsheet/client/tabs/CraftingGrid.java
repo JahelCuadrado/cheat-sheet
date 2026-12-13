@@ -7,7 +7,7 @@ import com.einsteinmods.cheatsheet.client.sheet.SheetPalette;
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -95,7 +95,7 @@ final class CraftingGrid implements SheetElement {
       int slotX = x + slotLeft(index);
       int slotY = y + slotTop(index);
       if (slots[index].disabled()) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, DISABLED_SLOT, slotX, slotY, SLOT, SLOT);
+        graphics.blitSprite(GuiPipeline.TEXTURED, DISABLED_SLOT, slotX, slotY, SLOT, SLOT);
         continue;
       }
       graphics.fill(slotX, slotY, slotX + SLOT, slotY + SLOT, SLOT_FILL);

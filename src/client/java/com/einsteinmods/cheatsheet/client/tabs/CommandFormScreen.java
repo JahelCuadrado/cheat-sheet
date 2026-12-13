@@ -163,9 +163,8 @@ public final class CommandFormScreen extends Screen {
   }
 
   @Override
-  public void extractRenderState(
-      GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-    super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+  public void extractRenderState(GuiGraphicsExtractor graphics) {
+    super.extractRenderState(graphics);
     int left = (width - FIELD_WIDTH) / 2;
     int nameY = NAME_LABEL_Y + LABEL_GAP;
     int commandY = nameY + FIELD_HEIGHT + SECTION_GAP;
