@@ -6,7 +6,7 @@ enchantments, potions, armor trims, villager trades, farms and more, drawn as at
 Alt-tabbing to the wiki to check the best height for diamonds, which potion needs which
 ingredient or where to find that trim? Open the cheat sheet instead and get back to playing.
 
-Fabric mod for Minecraft 26.3. Client only: works on any server.
+Fabric mod for Minecraft 26.3 or 26.4. Client only: works on any server.
 
 ## Features
 - **One click away:** a book button in the pause menu opens it, or bind a key to open it while
@@ -72,7 +72,7 @@ Fabric mod for Minecraft 26.3. Client only: works on any server.
 
 ## Requirements
 
-Minecraft 26.3 · Fabric Loader 0.19.5+ · Fabric API · Java 25. Optional: Mod Menu, for the
+Minecraft 26.3 or 26.4 · Fabric Loader 0.19.5+ (0.20.1+ on 26.4) · Fabric API · Java 25. Optional: Mod Menu, for the
 settings screen.
 
 ## Development
