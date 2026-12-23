@@ -1,12 +1,60 @@
 # Cheat Sheet
 
+<img src="https://cdn.modrinth.com/data/cached_images/15ac844c4f8e061a97f8a44bf313552a886f02af.png" alt="Vanilla Friendly: no new blocks or items, same vanilla mechanics, just visuals and quality of life" width="720">
+
+<img src="https://raw.githubusercontent.com/JahelCuadrado/cheat-sheet/main/docs/media/one-click-away.webp" alt="One click away in the pause menu: the best height for every ore" width="100%">
+
+**One click away in the pause menu: the best height for every ore**
+
+<br>
+
+<img src="https://raw.githubusercontent.com/JahelCuadrado/cheat-sheet/main/docs/media/every-tab.webp" alt="Twelve tabs, from enchantments and potions to redstone and commands" width="100%">
+
+**Twelve tabs, from enchantments and potions to redstone and commands**
+
+<br>
+
+<img src="https://raw.githubusercontent.com/JahelCuadrado/cheat-sheet/main/docs/media/enchantments.webp" alt="Every enchantment by gear: click a card to zoom in" width="100%">
+
+**Every enchantment by gear: click a card to zoom in**
+
+<br>
+
+<img src="https://raw.githubusercontent.com/JahelCuadrado/cheat-sheet/main/docs/media/potions.webp" alt="What to brew, with which ingredient and how long it lasts" width="100%">
+
+**What to brew, with which ingredient and how long it lasts**
+
+<br>
+
+<img src="https://raw.githubusercontent.com/JahelCuadrado/cheat-sheet/main/docs/media/trims.webp" alt="Where to find each armor trim, and how it looks in every material" width="100%">
+
+**Where to find each armor trim, and how it looks in every material**
+
+<br>
+
+<img src="https://raw.githubusercontent.com/JahelCuadrado/cheat-sheet/main/docs/media/villagers.webp" alt="Every villager trade, level by level" width="100%">
+
+**Every villager trade, level by level**
+
+<br>
+
+<img src="https://raw.githubusercontent.com/JahelCuadrado/cheat-sheet/main/docs/media/farming.webp" alt="Crop layouts, and where to find and how to breed each animal" width="100%">
+
+**Crop layouts, and where to find and how to breed each animal**
+
+<br>
+
+<img src="https://raw.githubusercontent.com/JahelCuadrado/cheat-sheet/main/docs/media/redstone.webp" alt="Redstone mechanics, circuits and mob farms, explained with 3D models" width="100%">
+
+**Redstone mechanics, circuits and mob farms, explained with 3D models**
+
+<br>
+
 Everything you keep looking up on the wiki, one click away in the pause menu: ore heights,
 enchantments, potions, armor trims, villager trades, farms and more, drawn as at-a-glance sheets.
 
 Alt-tabbing to the wiki to check the best height for diamonds, which potion needs which
 ingredient or where to find that trim? Open the cheat sheet instead and get back to playing.
-
-Fabric mod for Minecraft 26.3 or 26.4. Client only: works on any server.
 
 ## Features
 - **One click away:** a book button in the pause menu opens it, or bind a key to open it while
@@ -62,18 +110,19 @@ Fabric mod for Minecraft 26.3 or 26.4. Client only: works on any server.
 - **Pictures, not lists:** big item icons, big numbers and charts; hover anything for details.
 - **Crisp at any GUI scale:** the sheet has its own size, apart from your GUI scale; on Auto it is
   drawn as big as it can be while the whole tab still fits on screen, pixel-sharp.
-- **Simple settings screen** with no extra libraries (Mod Menu supported): hide the pause menu
-  button, choose the tab it opens on, how big the sheet is drawn and its key.
+- **Simple settings screen:** hide the pause menu button, choose the tab it opens on, how big the
+  sheet is drawn and its key.
 - **Lightweight:** does nothing while closed; mobs and places are drawn once when a tab opens, not
   every frame. Uses your resource pack's textures and models.
 - **Languages:** English, Español (España), Español (México), Português (Brasil), Português (Portugal),
   Français, Deutsch, Italiano, Nederlands, Polski, Türkçe, Русский, Українська, 简体中文, 繁體中文,
   日本語 and 한국어.
 
-## Requirements
+## Servers
+Client only: install it on your game and it works on any server, nothing needed there.
 
-Minecraft 26.3 or 26.4 · Fabric Loader 0.19.5+ (0.20.1+ on 26.4) · Fabric API · Java 25. Optional: Mod Menu, for the
-settings screen.
+## Requirements
+Minecraft 26.3 or 26.4 · Fabric Loader 0.19.5+ (0.20.1+ on 26.4) · Fabric API · Java 25. Mod Menu optional (settings screen).
 
 ## Development
 
@@ -84,3 +133,19 @@ Requires JDK 25. `./gradlew runClient` · `./gradlew build` (compile, format che
 ## License
 
 MIT.
+
+---
+
+<a href="https://ko-fi.com/jahelcuadrado"><img src="https://raw.githubusercontent.com/JahelCuadrado/cheat-sheet/main/docs/media/link-ko-fi.png" alt="Support me on Ko-fi" width="172"></a>
+<a href="https://github.com/JahelCuadrado"><img src="https://raw.githubusercontent.com/JahelCuadrado/cheat-sheet/main/docs/media/link-github.png" alt="GitHub" width="172"></a>
+<a href="https://github.com/JahelCuadrado/cheat-sheet/issues"><img src="https://raw.githubusercontent.com/JahelCuadrado/cheat-sheet/main/docs/media/link-report-bug.png" alt="Report a bug" width="172"></a>
+<a href="https://modrinth.com/user/Einstein"><img src="https://raw.githubusercontent.com/JahelCuadrado/cheat-sheet/main/docs/media/link-more-mods.png" alt="More mods" width="172"></a>
+
+## More mods by JahelCuadrado
+
+| | |
+|:-:|:--|
+| <a href="https://modrinth.com/mod/ghast-glide"><img src="https://cdn.modrinth.com/data/vWgmebD2/7a9070ab014571a430a2fabcb903c11bb52b78e5.png" alt="Ghast Glide" width="64"></a> | **[Ghast Glide](https://modrinth.com/mod/ghast-glide)**<br>The Happy Ghast as it always should have been: smooth creative-style flight, even through blocks while you build. |
+| <a href="https://modrinth.com/mod/shulker-toolkit"><img src="https://cdn.modrinth.com/data/Ee5CCEtH/b5e8c628a39484c37c658477d9d620ee83be5187.png" alt="Shulker Toolkit" width="64"></a> | **[Shulker Toolkit](https://modrinth.com/mod/shulker-toolkit)**<br>Live out of shulker boxes: see inside them, move items in and out, craft and refill without placing them. |
+| <a href="https://modrinth.com/mod/golem-sorter"><img src="https://cdn.modrinth.com/data/Iv3pn7Ja/7241ddddd277b61fdcbdbda9f05bf673e098b18b.png" alt="Golem Sorter" width="64"></a> | **[Golem Sorter](https://modrinth.com/mod/golem-sorter)**<br>Fast item sorters with copper golems, no minecarts needed: the more golems, the faster they sort. |
+| <a href="https://modrinth.com/mod/handy-tables"><img src="https://cdn.modrinth.com/data/LMvcJYaa/b3a928a44dac22e5bc84b559b0ae18cf77edb860.png" alt="Handy Tables" width="64"></a> | **[Handy Tables](https://modrinth.com/mod/handy-tables)**<br>Open your crafting table, stonecutter, loom, anvil and more straight from your inventory. |
